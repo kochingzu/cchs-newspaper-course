@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重慶國中 讀寫表達練功房｜閱報新視界 × 讀報觀點大不同</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       模式 A：教室大屏互動簡報（預設首頁）
+       提示：按下鍵盤 E 或點底部「編輯」即可直接修改所有標記 .editable 的文字，
+       並可一鍵匯出更新後的 index.html！
+       ====================================================================== -->
+  <div id="deckApp" class="deck-shell">
+    <main class="stage" id="stage">
+
+      <!-- Slide 01: 封面 -->
+      <section class="slide active" data-lesson="0" data-title="封面｜讀寫表達練功房">
+        <div class="cover-wrap">
+          <div class="cover-masthead">
+            <div class="cover-kicker">
+              <span class="editable" data-edit-id="s1-k1">重慶國中 七年級｜讀寫表達練功房</span>
+              <span class="edition-tag editable" data-edit-id="s1-k2">三節課完整版</span>
+            </div>
+            <h1 class="cover-title editable" data-edit-id="s1-title">
+              閱報新視界 <span class="accent">×</span> 讀報觀點大不同
+            </h1>
+            <p class="cover-lead editable" data-edit-id="s1-lead">
+              從看懂報紙版面、抓出新聞重點，到寫出有理有據的個人觀點
+            </p>
+          </div>
+
+          <div class="cover-cards">
+            <button type="button" class="cover-lesson-card c1" data-jump="2">
+              <span class="num">第 1 節 · 45 分鐘</span>
+              <h3 class="editable" data-edit-id="s1-c1t">認識報紙與版面</h3>
+              <p class="editable" data-edit-id="s1-c1d">讀報好處、三大推手、版面要素拆解、版面對對碰與《版面偵探》QR 闖關</p>
+            </button>
+            <button type="button" class="cover-lesson-card c2" data-jump="10">
+              <span class="num">第 2 節 · 45 分鐘</span>
+              <h3 class="editable" data-edit-id="s1-c2t">讀報觀點大不同</h3>
+              <p class="editable" data-edit-id="s1-c2d">挑文訣竅、5W1H 摘要與主詞、四層觀點鷹架與《摘要與觀點急診室》闖關</p>
+            </button>
+            <button type="button" class="cover-lesson-card c3" data-jump="17">
+              <span class="num">第 3 節 · 45 分鐘</span>
+              <h3 class="editable" data-edit-id="s1-c3t">小試身手寫作工坊</h3>
+              <p class="editable" data-edit-id="s1-c3d">實體報紙實作鷹架看板、總編自檢清單、隨機抽號觀點發表擂台</p>
+            </button>
+          </div>
+
+          <div class="cover-footer editable" data-edit-id="s1-footer">
+            重慶閱讀團隊 整理編制 ｜ 按 ← → 或點擊下方按鈕翻頁
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 02: 三節課學習地圖 -->
+      <section class="slide" data-lesson="0" data-title="三節課學習地圖">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge">課程總覽</span>
+            <h2 class="slide-title editable" data-edit-id="s2-title">三節課學習地圖</h2>
+            <p class="slide-subtitle editable" data-edit-id="s2-sub">一步一步從「看懂新聞」升級為「寫出觀點」</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid-3">
+            <div class="paper-card accent-red" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="lesson-badge l1">第 1 節</span>
+                <span style="font-weight:800;color:var(--ink-soft);">45 分鐘</span>
+              </div>
+              <h3 class="editable" data-edit-id="s2-l1t" style="margin:0;font-family:var(--font-serif);font-size:1.7rem;">閱報新視界</h3>
+              <ul class="editable" data-edit-id="s2-l1u" style="margin:0;padding-left:20px;font-size:1.12rem;line-height:1.8;">
+                <li>暖身：讀報有什麼好處？</li>
+                <li>報紙小常識（三大特徵與幕後推手）</li>
+                <li>認識版面基本要素（三報實拍拆解）</li>
+                <li>版面對對碰＋QR《版面偵探》</li>
+                <li>翻開實體報紙找身分證與頭條</li>
+              </ul>
+              <button type="button" class="btn btn-red" data-jump="2" style="margin-top:auto;">前往第 1 節 →</button>
+            </div>
+            <div class="paper-card accent-blue" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="lesson-badge l2">第 2 節</span>
+                <span style="font-weight:800;color:var(--ink-soft);">45 分鐘</span>
+              </div>
+              <h3 class="editable" data-edit-id="s2-l2t" style="margin:0;font-family:var(--font-serif);font-size:1.7rem;">讀報觀點大不同</h3>
+              <ul class="editable" data-edit-id="s2-l2u" style="margin:0;padding-left:20px;font-size:1.12rem;line-height:1.8;">
+                <li>核心公式：新聞摘要＋觀點看法</li>
+                <li>挑文訣竅（三篇剪報比較）</li>
+                <li>摘要三大心法（5W1H＋頭尾段＋主詞）</li>
+                <li>觀點四層鷹架與範本賞析</li>
+                <li>QR《摘要與觀點急診室》排雷</li>
+              </ul>
+              <button type="button" class="btn btn-blue" data-jump="10" style="margin-top:auto;">前往第 2 節 →</button>
+            </div>
+            <div class="paper-card accent-green" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="lesson-badge l3">第 3 節</span>
+                <span style="font-weight:800;color:var(--ink-soft);">45 分鐘</span>
+              </div>
+              <h3 class="editable" data-edit-id="s2-l3t" style="margin:0;font-family:var(--font-serif);font-size:1.7rem;">小試身手寫作工坊</h3>
+              <ul class="editable" data-edit-id="s2-l3u" style="margin:0;padding-left:20px;font-size:1.12rem;line-height:1.8;">
+                <li>挑選一篇實體報紙新聞動筆寫作</li>
+                <li>常駐句型鷹架看板＋倒數計時</li>
+                <li>交卷前：讀報總編 6 項自檢清單</li>
+                <li>隨機抽號：30 秒觀點發表擂台</li>
+                <li>總結三節課讀報素養收穫</li>
+              </ul>
+              <button type="button" class="btn btn-green" data-jump="17" style="margin-top:auto;">前往第 3 節 →</button>
+            </div>
+          </div>
+          <div class="paper-card" style="text-align:center;font-size:1.08rem;color:var(--ink-muted);padding:12px 18px;">
+            💡 <strong>課堂小工具提示：</strong>隨時可從底部工具列開啟「目錄 / QR 碼 / 計時器 / 老師小抄 / 即時編輯 / 全螢幕」。
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 第 1 節：閱報新視界（Slide 03–10） ================= -->
+
+      <!-- Slide 03: 節 1 暖身提問 -->
+      <section class="slide" data-lesson="1" data-title="節1 · 讀報的好處暖身">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 01 讀報的好處</span>
+            <h2 class="slide-title editable" data-edit-id="s3-title">Q：用一到兩句話說明「讀報的好處」</h2>
+            <p class="slide-subtitle editable" data-edit-id="s3-sub">先想想看（至少 8 個字以上），口頭分享後老師幫大家貼上黑板便利貼！</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-amber btn-sm" data-timer-start="180">⏱ 討論 3 分鐘</button>
+            <button type="button" class="btn btn-sm" id="clearStickyBtn">清空便利貼</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <form id="stickyForm" class="sticky-form">
+            <input type="text" id="stickyInput" class="sticky-input" placeholder="輸入學生的想法（例如：可以知道世界上每天發生什麼大事）" maxlength="80">
+            <button type="submit" class="btn btn-red">＋ 貼上想法</button>
+          </form>
+          <div id="stickyBoard" class="sticky-board"></div>
+        </div>
+      </section>
+
+      <!-- Slide 04: 讀報十大好處 -->
+      <section class="slide" data-lesson="1" data-title="節1 · 讀報十大好處">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 01 讀報的好處</span>
+            <h2 class="slide-title editable" data-edit-id="s4-title">讀報十大好處</h2>
+            <p class="slide-subtitle editable" data-edit-id="s4-sub">摘自 陳昭珍教授〈培養學生的世界觀：從讀報與討論開始〉（點擊卡片翻開）</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-red btn-sm" id="revealAllBenefitsBtn">全部翻開</button>
+            <button type="button" class="btn btn-sm" id="hideAllBenefitsBtn">全部蓋上</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="benefits-grid" id="benefitsGrid">
+            <button type="button" class="benefit-card c-teal" data-idx="1"><span class="b-num">1</span><span class="b-text editable" data-edit-id="b1">強化閱讀能力</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-rose" data-idx="2"><span class="b-num">2</span><span class="b-text editable" data-edit-id="b2">加強學生詞彙</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-lime" data-idx="3"><span class="b-num">3</span><span class="b-text editable" data-edit-id="b3">提供政治資訊</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-lime" data-idx="4"><span class="b-num">4</span><span class="b-text editable" data-edit-id="b4">充實一般性知識</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-teal" data-idx="5"><span class="b-num">5</span><span class="b-text editable" data-edit-id="b5">獲得研究及專題議題</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-amber" data-idx="6"><span class="b-num">6</span><span class="b-text editable" data-edit-id="b6">強化寫作能力</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-amber" data-idx="7"><span class="b-num">7</span><span class="b-text editable" data-edit-id="b7">獲知最新發現及發明</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-blue" data-idx="8"><span class="b-num">8</span><span class="b-text editable" data-edit-id="b8">可以成為好的演說者</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-rose" data-idx="9"><span class="b-num">9</span><span class="b-text editable" data-edit-id="b9">跟上國家及世界發展</span><span class="b-hint">點擊揭曉</span></button>
+            <button type="button" class="benefit-card c-teal" data-idx="10"><span class="b-num">10</span><span class="b-text editable" data-edit-id="b10">獲得娛樂及運動新聞</span><span class="b-hint">點擊揭曉</span></button>
+          </div>
+          <div class="paper-card" style="padding:10px 16px;font-size:1.05rem;color:var(--ink-muted);text-align:center;">
+            ✏️ 對應學習單：現在就把你最喜歡的一項好處，用<strong>一句完整的話</strong>寫在學習單最上方！
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 05: 報紙小常識（精簡版） -->
+      <section class="slide" data-lesson="1" data-title="節1 · 報紙小常識（精簡）">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 02–03 報紙小常識（精簡版）</span>
+            <h2 class="slide-title editable" data-edit-id="s5-title">報紙怎麼誕生？三大特徵 × 三大幕後推手</h2>
+            <p class="slide-subtitle editable" data-edit-id="s5-sub">快速認識一份報紙的共同特徵，以及每天為新聞把關的三位關鍵角色</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2 flex-1" style="align-items:start;">
+            <div class="paper-card accent-red" style="display:flex;flex-direction:column;gap:14px;">
+              <h3 style="margin:0;font-family:var(--font-serif);font-size:1.5rem;color:var(--red);">報紙源流與三大共同特徵</h3>
+              <div style="background:var(--surface-alt);border-radius:8px;padding:12px 14px;font-size:1.02rem;line-height:1.6;" class="editable" data-edit-id="s5-hist">
+                報紙前身是<strong>古代官方文告</strong>（中國漢代<strong>邸報</strong>、西方羅馬《<strong>每日紀聞</strong>》）；世界第一份現代報紙則是荷蘭的《<strong>新聞紀事報</strong>》。
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fff;">
+                  <span style="font-weight:900;font-size:1.25rem;color:var(--red);width:28px;">A</span>
+                  <span class="editable" data-edit-id="s5-fa" style="font-size:1.2rem;font-weight:800;">刊載新聞為主</span>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fff;">
+                  <span style="font-weight:900;font-size:1.25rem;color:var(--red);width:28px;">B</span>
+                  <span class="editable" data-edit-id="s5-fb" style="font-size:1.2rem;font-weight:800;">定期連續印刷出版</span>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fff;">
+                  <span style="font-weight:900;font-size:1.25rem;color:var(--red);width:28px;">C</span>
+                  <span class="editable" data-edit-id="s5-fc" style="font-size:1.2rem;font-weight:800;">對公眾發行</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="paper-card accent-blue" style="display:flex;flex-direction:column;gap:12px;">
+              <h3 style="margin:0;font-family:var(--font-serif);font-size:1.5rem;color:var(--blue);">報紙幕後三大推手（點擊展開）</h3>
+              <div class="role-card open" data-role="1">
+                <div class="role-head"><span>✍️ 文字記者</span><span>▾</span></div>
+                <div class="role-body editable" data-edit-id="s5-r1">新聞採訪、撰寫新聞稿，交給編輯檢查。</div>
+              </div>
+              <div class="role-card" data-role="2">
+                <div class="role-head"><span>📷 攝影記者</span><span>▾</span></div>
+                <div class="role-body editable" data-edit-id="s5-r2">拍攝現場照片、撰寫<strong>照片說明（圖說）</strong>來解釋照片內容。</div>
+              </div>
+              <div class="role-card" data-role="3">
+                <div class="role-head"><span>🗂️ 報社編輯</span><span>▾</span></div>
+                <div class="role-body editable" data-edit-id="s5-r3">檢查新聞稿、<strong>決定新聞內容位置（含頭條！）</strong>、寫標題、安排記者採訪事件。</div>
+              </div>
+              <div style="font-size:0.95rem;color:var(--ink-muted);background:var(--amber-soft);border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;">
+                流程小記：採訪會議 → 採訪寫稿 → 編前會議 → 校對組版 → 製版印刷 → 包裝送報
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 06: 三份報紙比一比 -->
+      <section class="slide" data-lesson="1" data-title="節1 · 三份報紙比一比">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 04 報紙版面知多少</span>
+            <h2 class="slide-title editable" data-edit-id="s6-title">認識版面的基本要素：三份報紙比一比</h2>
+            <p class="slide-subtitle editable" data-edit-id="s6-sub">觀察看看：不同報紙的報頭、報眉、標題、照片與圖說，位置有什麼相同與不同？（點擊圖片放大）</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3 flex-1">
+            <div class="gallery-card" data-lightbox="assets/haodu-full.jpg" data-caption="聯合報《好讀》週報頭版（威尼斯洪患）">
+              <div class="img-box"><img src="assets/haodu-full.jpg" alt="好讀週報頭版"></div>
+              <div class="cap">《好讀》週報</div>
+              <div class="sub">大圖吸睛 · 每周精選在上方</div>
+            </div>
+            <div class="gallery-card" data-lightbox="assets/youth-full.jpg" data-caption="《中學生報》頭版（日皇德仁即位）">
+              <div class="img-box"><img src="assets/youth-full.jpg" alt="中學生報頭版"></div>
+              <div class="cap">《中學生報》</div>
+              <div class="sub">雙語閱讀 · 報眉在最左上角</div>
+            </div>
+            <div class="gallery-card" data-lightbox="assets/mdn-full.jpg" data-caption="《國語日報》頭版（民國108年11月27日）">
+              <div class="img-box"><img src="assets/mdn-full.jpg" alt="國語日報頭版"></div>
+              <div class="cap">《國語日報》</div>
+              <div class="sub">直排經典 · 有每日精選與廣告</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 07: 版面要素深度拆解（國語日報） -->
+      <section class="slide" data-lesson="1" data-title="節1 · 國語日報版面拆解">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 04 報紙版面知多少</span>
+            <h2 class="slide-title editable" data-edit-id="s7-title">版面要素深度拆解：《國語日報》頭版</h2>
+            <p class="slide-subtitle editable" data-edit-id="s7-sub">點選右側按鈕（或直接點圖片區域），看清楚每個要素的功用與記憶比喻</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-sm" id="mdnShowAllBtn">顯示全部框線</button>
+            <button type="button" class="btn btn-sm" id="mdnZoomTopBtn">🔍 放大看報頭區</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide-left flex-1">
+            <div class="annot-stage">
+              <div class="annot-frame" id="mdnAnnotFrame">
+                <img src="assets/mdn-full.jpg" alt="國語日報頭版拆解">
+                <!-- 由 app.js 依據精準座標渲染透明互動框 -->
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;">
+              <div class="elem-btn-grid" id="mdnElemBtns"></div>
+              <div class="elem-desc-box" id="mdnDescBox">
+                <h4>👆 點一個版面要素開始探索</h4>
+                <div>每個要素都有獨特的閱讀功能，例如「報頭」是報紙的臉、「圖說」是閱讀的陷阱！</div>
+              </div>
+              <div class="paper-card" style="padding:12px 14px;background:var(--amber-soft);border-color:#f59e0b;font-size:0.98rem;line-height:1.5;">
+                <strong>🔑 預告伏筆｜導言：</strong>頭條新聞的<strong>第一段</strong>通常藏著全篇精華（倒金字塔結構），第 2 節寫「新聞摘要」會派上大用場！
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 08: 版面實戰舉一反三（中學生報／好讀） -->
+      <section class="slide" data-lesson="1" data-title="節1 · 中學生報與好讀拆解">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 04 舉一反三</span>
+            <h2 class="slide-title editable" data-edit-id="s8-title">換一份報紙，你還找得到嗎？</h2>
+            <p class="slide-subtitle editable" data-edit-id="s8-sub">切換《中學生報》與《好讀》，觀察版面設計怎麼變、核心要素還是都在！</p>
+          </div>
+          <div class="tabs" id="s8Tabs">
+            <button type="button" class="tab-btn active" data-paper="youth">《中學生報》</button>
+            <button type="button" class="tab-btn" data-paper="haodu">《好讀》週報</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide-left flex-1">
+            <div class="annot-stage">
+              <div class="annot-frame" id="s8AnnotFrame">
+                <img id="s8Img" src="assets/youth-full.jpg" alt="報紙實戰拆解">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;overflow-y:auto;">
+              <div class="toolbar-inline">
+                <button type="button" class="btn btn-sm btn-primary" id="s8ShowAllBtn">全部亮顯</button>
+                <button type="button" class="btn btn-sm" id="s8ClearBtn">清除標註</button>
+              </div>
+              <div class="elem-btn-grid" id="s8ElemBtns"></div>
+              <div class="elem-desc-box" id="s8DescBox">
+                <h4>觀察任務</h4>
+                <div>試著先請同學用手指指出「報頭、報眉、圖說」在哪裡，再按下對應按鈕揭曉位置！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 09: 版面對對碰 & QR《版面偵探》 -->
+      <section class="slide" data-lesson="1" data-title="節1 · 版面對對碰與QR闖關">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 05 小試身手</span>
+            <h2 class="slide-title editable" data-edit-id="s9-title">小試身手：版面對對碰 ＆ QR《版面偵探》</h2>
+            <p class="slide-subtitle editable" data-edit-id="s9-sub">先在大屏一起玩配對暖身，再讓同學掃描 QR Code 用平板挑戰 6 關！</p>
+          </div>
+          <div class="tabs" id="s9Tabs">
+            <button type="button" class="tab-btn active" data-s9tab="match">大屏版面對對碰</button>
+            <button type="button" class="tab-btn" data-s9tab="qr">學生掃 QR《版面偵探》</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <!-- 頁籤一：大屏版面對對碰 -->
+          <div id="s9PaneMatch" class="grid-2-wide-left flex-1">
+            <div class="annot-stage">
+              <div class="annot-frame" id="quizAnnotFrame">
+                <img src="assets/mdn-full.jpg" alt="版面對對碰測驗圖">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;">
+              <div class="paper-card" style="padding:12px 14px;font-size:1rem;">
+                <strong>操作方式：</strong>① 先點選下方一個<strong>名詞標籤</strong> → ② 再點左側報紙對應的<strong>虛線框</strong>！
+              </div>
+              <div class="elem-btn-grid" id="quizTagBtns"></div>
+              <div id="quizStatus" style="font-weight:800;font-size:1.05rem;min-height:28px;color:var(--blue);"></div>
+              <div class="toolbar-inline">
+                <button type="button" class="btn btn-green btn-sm" id="quizCheckBtn">✔ 核對答案</button>
+                <button type="button" class="btn btn-amber btn-sm" id="quizRevealBtn">👁 一鍵揭曉</button>
+                <button type="button" class="btn btn-sm" id="quizResetBtn">↺ 重來</button>
+              </div>
+              <button type="button" class="btn btn-sm" data-lightbox="assets/mdn-quiz-answer.jpg" data-caption="原簡報《國語日報》108/11/30 版面對對碰解答參考圖">
+                📰 檢視 11/30 解答參考圖
+              </button>
+            </div>
+          </div>
+
+          <!-- 頁籤二：學生掃 QR 玩《版面偵探》 -->
+          <div id="s9PaneQr" class="hidden flex-1" style="display:flex;align-items:center;justify-content:center;">
+            <div class="qr-panel" style="width:100%;max-width:940px;">
+              <div class="qr-box">
+                <div id="slide9QrMount"></div>
+                <div class="qr-url-text" id="slide9QrUrl"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <span class="lesson-badge l1" style="font-size:0.95rem;">學生平板／手機任務</span>
+                <h3 style="margin:0;font-family:var(--font-serif);font-size:2rem;font-weight:900;">版面偵探｜媒體識讀挑戰</h3>
+                <p style="margin:0;font-size:1.12rem;line-height:1.65;color:var(--ink-muted);">
+                  請拿起平板或手機掃描左側 QR Code，進入《重慶國中校園報》完成 <strong>6 道找版面＋媒體識讀選擇題</strong>（報頭、報眉、頭條、導言、圖說、廣告），看看誰能拿下 <strong>120 分「金牌總編輯」</strong>！
+                </p>
+                <div class="toolbar-inline" style="margin-top:6px;">
+                  <button type="button" class="btn btn-amber" data-timer-start="600">⏱ 闖關 10 分鐘</button>
+                  <a id="slide9QrLink" href="?mode=detective" target="_blank" rel="noopener" class="btn btn-red">↗ 直接開啟試玩</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: 實體報紙動手做 -->
+      <section class="slide" data-lesson="1" data-title="節1 · 實體報紙動手做">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l1">第 1 節 · 學習單實戰</span>
+            <h2 class="slide-title editable" data-edit-id="s10-title">翻開你的實體報紙：完成兩大任務！</h2>
+            <p class="slide-subtitle editable" data-edit-id="s10-sub">搭配《閱報新視界—我所知道的報紙》紙本學習單操作</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-amber btn-sm" data-timer-start="600">⏱ 實作 10 分鐘</button>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid-2">
+            <div class="paper-card accent-red" style="padding:24px;">
+              <h3 style="margin:0 0 14px;font-family:var(--font-serif);font-size:1.65rem;color:var(--red);">🪪 任務一：報紙的身分證</h3>
+              <ol class="editable" data-edit-id="s10-t1" style="font-size:1.22rem;line-height:2;margin:0;padding-left:24px;">
+                <li>這份報紙的名字（<strong>報頭</strong>）是？</li>
+                <li>今天的出版<strong>日期</strong>（民國年／月／日）？</li>
+                <li>你拿到的這一大張是<strong>第幾版</strong>？</li>
+                <li>它的<strong>版名</strong>叫做什麼？（找找報眉！）</li>
+              </ol>
+            </div>
+            <div class="paper-card accent-blue" style="padding:24px;">
+              <h3 style="margin:0 0 14px;font-family:var(--font-serif);font-size:1.65rem;color:var(--blue);">🔎 任務二：頭條大搜查</h3>
+              <p class="editable" data-edit-id="s10-t2p" style="font-size:1.18rem;line-height:1.7;margin:0 0 12px;">
+                把這一版<strong>「字體最大」的新聞標題</strong>抄下來，並勾選：<strong>你覺得編輯為什麼把這則新聞選為頭條？</strong>
+              </p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:1.06rem;">
+                <div style="background:var(--surface-alt);padding:10px 12px;border-radius:8px;">☐ 發生了重大的意外或天災</div>
+                <div style="background:var(--surface-alt);padding:10px 12px;border-radius:8px;">☐ 跟學生的權益很有關係</div>
+                <div style="background:var(--surface-alt);padding:10px 12px;border-radius:8px;">☐ 照片很精彩、很吸睛</div>
+                <div style="background:var(--surface-alt);padding:10px 12px;border-radius:8px;">☐ 其他理由（請寫下來）</div>
+              </div>
+            </div>
+          </div>
+          <div class="paper-card" style="text-align:center;font-size:1.12rem;">
+            ★ 下課前別忘了寫下學習心得：<strong>從課程中我學到了……我也領悟到……未來我可以做什麼改變？</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 第 2 節：讀報觀點大不同（Slide 11–17） ================= -->
+
+      <!-- Slide 11: 節 2 扉頁 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 讀報觀點大不同扉頁">
+        <div class="cover-wrap">
+          <span class="lesson-badge l2" style="font-size:1rem;padding:5px 14px;">第 2 節 · 45 分鐘</span>
+          <h2 class="cover-title editable" data-edit-id="s11-title" style="font-size:clamp(2.4rem,4.8vw,4rem);">
+            讀報觀點大不同
+          </h2>
+          <div class="paper-card" style="padding:26px 44px;border:3px solid var(--ink);box-shadow:var(--shadow-md);">
+            <div style="font-family:var(--font-serif);font-size:clamp(2rem,3.8vw,3.3rem);font-weight:900;letter-spacing:0.06em;">
+              <span style="color:var(--blue);">新聞摘要</span>
+              <span style="color:var(--red);margin:0 16px;">＋</span>
+              <span style="color:var(--blue);">觀點看法</span>
+            </div>
+          </div>
+          <p class="cover-lead editable" data-edit-id="s11-lead">
+            記得第 1 節《版面偵探》學到的「<strong>導言（倒金字塔）</strong>」嗎？<br>它就是幫你抓出「新聞摘要」的第一把鑰匙！
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 12: 挑文訣竅 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 挑文訣竅">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 挑文練習</span>
+            <h2 class="slide-title editable" data-edit-id="s12-title">哪一篇新聞，最適合拿來寫「觀點」？</h2>
+            <p class="slide-subtitle editable" data-edit-id="s12-sub">看看這三篇原簡報精選新聞——點選「看選文提示」，或點擊報紙圖放大閱讀</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3 flex-1">
+            <div class="paper-card" style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <div class="gallery-card" style="border:none;padding:0;flex:1;" data-lightbox="assets/news-euthanasia.jpg" data-caption="《中學生報》：動物安樂死是否為必要之惡？">
+                <div class="img-box"><img src="assets/news-euthanasia.jpg" alt="動物安樂死剪報"></div>
+              </div>
+              <div style="font-weight:900;font-size:1.12rem;text-align:center;">動物安樂死是否為必要之惡？</div>
+              <button type="button" class="btn btn-sm btn-blue toggle-tip-btn">💡 看選文提示</button>
+              <div class="hidden tip-reveal" style="background:var(--blue-soft);padding:8px 10px;border-radius:6px;font-size:0.95rem;line-height:1.45;">
+                <strong>爭議議題型！</strong> 正反立場鮮明，超好寫「同意／不同意」與批判思考！
+              </div>
+            </div>
+            <div class="paper-card" style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <div class="gallery-card" style="border:none;padding:0;flex:1;" data-lightbox="assets/news-veggie.jpg" data-caption="《好讀》週報：超音波洗蔬果">
+                <div class="img-box"><img src="assets/news-veggie.jpg" alt="超音波洗蔬果剪報"></div>
+              </div>
+              <div style="font-weight:900;font-size:1.12rem;text-align:center;">超音波洗蔬果</div>
+              <button type="button" class="btn btn-sm btn-blue toggle-tip-btn">💡 看選文提示</button>
+              <div class="hidden tip-reveal" style="background:var(--blue-soft);padding:8px 10px;border-radius:6px;font-size:0.95rem;line-height:1.45;">
+                <strong>科技發明型！</strong> 可以寫對未來生活與食安的「預測推論」，思考推廣門檻。
+              </div>
+            </div>
+            <div class="paper-card" style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <div class="gallery-card" style="border:none;padding:0;flex:1;" data-lightbox="assets/news-2025edu.jpg" data-caption="《好讀》週報：2025高教趨勢">
+                <div class="img-box"><img src="assets/news-2025edu.jpg" alt="2025高教趨勢剪報"></div>
+              </div>
+              <div style="font-weight:900;font-size:1.12rem;text-align:center;">2025 高教趨勢</div>
+              <button type="button" class="btn btn-sm btn-blue toggle-tip-btn">💡 看選文提示</button>
+              <div class="hidden tip-reveal" style="background:var(--blue-soft);padding:8px 10px;border-radius:6px;font-size:0.95rem;line-height:1.45;">
+                <strong>趨勢專題型！</strong> 篇幅較長但有小標，可挑最有關的趨勢談學習影響與未來想像。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: 新聞摘要撰寫三大心法 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 摘要三大心法">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 新聞摘要撰寫方式</span>
+            <h2 class="slide-title editable" data-edit-id="s13-title">新聞摘要怎麼寫？三大心法</h2>
+            <p class="slide-subtitle editable" data-edit-id="s13-sub">範例：《好讀》週報〈打造零菸世代〉（去識別化數位清晰版，可切換原手寫圖）</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-sm" id="s13Toggle5w1h">🖍 亮出 5W1H</button>
+            <button type="button" class="btn btn-sm" id="s13ToggleHT">🖍 亮出頭尾重點</button>
+            <button type="button" class="btn btn-sm" id="s13ToggleScan">🖼 看原手寫摘要</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide-right flex-1">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="paper-card accent-blue" style="padding:14px 18px;">
+                <ol class="editable" data-edit-id="s13-rules" style="margin:0;padding-left:22px;font-size:1.1rem;line-height:1.72;font-weight:700;">
+                  <li>請根據 <span class="hl-yellow">5W1H</span> 的方式書寫。<br><span style="font-size:0.96rem;color:var(--ink-muted);">（人、時、地、事情、原因、經過）</span></li>
+                  <li><span class="hl-blue">新聞主旨多在第一段</span>說明，<br><span class="hl-green">影響、結果多在最後一段</span>說明。</li>
+                  <li>各段也可以摘<strong>一句重點</strong>書寫。</li>
+                </ol>
+              </div>
+              <div class="gallery-card" style="flex:1;" data-lightbox="assets/news-tobacco.jpg" data-caption="《好讀》週報：打造零菸世代（紐西蘭立法：2009年後出生者終生禁買菸）">
+                <div class="img-box"><img src="assets/news-tobacco.jpg" alt="打造零菸世代剪報" style="max-height:240px;"></div>
+                <div class="sub" style="padding-top:4px;">點擊放大閱讀原文剪報</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;" id="s13RightPane">
+              <ul class="summary-list" id="s13DigitalList">
+                <li>
+                  <strong class="idx">1</strong>
+                  <span class="text-mark mk-head"><span class="text-mark mk-5w1h">紐西蘭</span><span class="text-mark mk-5w1h">衛生部副部長維羅爾</span> <span class="text-mark mk-5w1h">9 日</span>宣布，<span class="text-mark mk-5w1h">2009 年之後出生的國民禁買菸草產品</span>。</span>
+                </li>
+                <li>
+                  <strong class="idx">2</strong>
+                  紐西蘭政府希望在 2025 年前可將吸菸率降至 5%。
+                </li>
+                <li>
+                  <strong class="idx">3</strong>
+                  紐西蘭想藉由讓人民不抽菸而省下一筆醫療費用。
+                </li>
+                <li>
+                  <strong class="idx">4</strong>
+                  <span class="text-mark mk-tail">因為抽菸會對青少年有危害，所以為了以後幼兒、兒童的健康，打造零菸的年輕世代。</span>
+                </li>
+              </ul>
+              <div id="s13ScanBox" class="hidden paper-card" style="text-align:center;">
+                <img src="assets/student-tobacco-summary.jpg" alt="匿名手寫摘要局部" style="max-width:100%;max-height:300px;border-radius:6px;border:1px solid var(--border);">
+                <div style="font-size:0.9rem;color:var(--ink-soft);margin-top:6px;">原簡報匿名手寫摘要局部（已裁切去除姓名）</div>
+              </div>
+              <div class="paper-card" style="background:var(--surface-alt);font-size:1rem;padding:10px 14px;">
+                圖例：<span class="hl-yellow">5W1H 要素</span>　<span class="hl-blue">第一段主旨</span>　<span class="hl-green">目的／影響結果</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: 摘要必考地雷——主詞 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 摘要必有主詞">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 摘要必考地雷</span>
+            <h2 class="slide-title editable" data-edit-id="s14-title">撰寫時要有「<span style="color:var(--red);">主詞</span>」，必須是完整的句子！</h2>
+            <p class="slide-subtitle editable" data-edit-id="s14-sub">範例：《好讀》週報〈頭巾事件引怒火〉——點擊「亮出主詞」檢驗每一句</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-amber btn-sm" id="s14ToggleSubj">✨ 亮出主詞</button>
+            <button type="button" class="btn btn-sm" id="s14ToggleScan">🖼 看原手寫局部</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="s14Wrap" style="display:flex;flex-direction:column;gap:12px;">
+            <ul class="summary-list">
+              <li><strong class="idx">1</strong><span class="text-mark mk-subject">伊朗庫德族 22 歲少女瑪莎艾米尼</span>與家人出遊期間，遭到警察羈押而死亡。</li>
+              <li><strong class="idx">2</strong><span class="text-mark mk-subject">伊朗</span>經歷艾米尼頭巾事件後，示威活動遍地開花。</li>
+              <li><strong class="idx">3</strong><span class="text-mark mk-subject">伊朗政府</span>以實彈鎮壓示威民眾，連續 10 天的示威活動造成至少 76 人死亡。</li>
+              <li><strong class="idx">4</strong><span class="text-mark mk-subject">美國政府</span>譴責伊朗政府的作法，並凍結伊朗 7 名高層在美國的資產。</li>
+            </ul>
+            <div id="s14ScanBox" class="hidden paper-card" style="text-align:center;">
+              <img src="assets/student-iran-summary.jpg" alt="頭巾事件匿名手寫摘要" style="max-width:100%;max-height:200px;border-radius:6px;border:1px solid var(--border);">
+            </div>
+            <div class="ng-ok-grid">
+              <div class="flip-card ng" data-flip-card>
+                <span class="badge-sm">✕ NG 缺主詞寫法</span>
+                <div style="font-size:1.15rem;font-weight:800;margin-top:8px;">「以實彈鎮壓示威民眾，造成至少 76 人死亡。」</div>
+                <div class="detail">👉 讀者疑問：<strong>是誰</strong>鎮壓的？少掉主詞，意思會不清楚！</div>
+              </div>
+              <div class="flip-card ok" data-flip-card>
+                <span class="badge-sm">✓ OK 完整主詞寫法</span>
+                <div style="font-size:1.15rem;font-weight:800;margin-top:8px;">「<span class="hl-yellow">伊朗政府</span>以實彈鎮壓示威民眾，造成至少 76 人死亡。」</div>
+                <div class="detail">👉 加上主詞後，<strong>誰做了什麼事</strong>一目了然！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15: 「觀點」大不同四層鷹架 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 觀點四層鷹架">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 觀點思考工具</span>
+            <h2 class="slide-title editable" data-edit-id="s15-title">「觀點」大不同：四層思考鷹架</h2>
+            <p class="slide-subtitle editable" data-edit-id="s15-sub">每一格的<strong>灰底字</strong>（因為……／因為……所以……）都一定要回答！</p>
+          </div>
+          <button type="button" class="word-goal-badge" data-toggle-wordgoal>
+            📏 門檻：<span class="word-goal-num">60</span> 字以上（點我切換 60/80）
+          </button>
+        </div>
+        <div class="slide-body" style="justify-content:center;gap:12px;">
+          <div class="scaffold-row">
+            <div class="scaffold-stage s1">內容<br>理解</div>
+            <div class="scaffold-starters">
+              <div>我相信…… ／ 我同意……</div>
+              <div>我喜歡…… <span class="must-gray">因為……</span></div>
+            </div>
+            <div class="scaffold-tip editable" data-edit-id="s15-d1">
+              從新聞中找到你<strong>認同或肯定</strong>的重點，並用「<strong>因為……</strong>」說明你的理由或新聞證據。
+            </div>
+          </div>
+          <div class="scaffold-row">
+            <div class="scaffold-stage s2">批判<br>思考</div>
+            <div class="scaffold-starters">
+              <div>我不同意…… ／ 我反對……</div>
+              <div>我質疑…… <span class="must-gray">因為……</span></div>
+            </div>
+            <div class="scaffold-tip editable" data-edit-id="s15-d2">
+              提出<strong>不同角度的疑問、擔憂或替代方案</strong>（不是純情緒罵人），一樣要用「<strong>因為……</strong>」支撐！
+            </div>
+          </div>
+          <div class="scaffold-row">
+            <div class="scaffold-stage s3">預測<br>推論</div>
+            <div class="scaffold-starters">
+              <div>我預測…… ／ 我覺得……</div>
+              <div>我認為…… <span class="must-gray">因為…所以…</span></div>
+            </div>
+            <div class="scaffold-tip editable" data-edit-id="s15-d3">
+              推測這件事未來可能造成什麼<strong>影響或變化</strong>，清楚寫出因果：「<strong>因為…所以…</strong>」。
+            </div>
+          </div>
+          <div class="scaffold-row">
+            <div class="scaffold-stage s4">結<br>論</div>
+            <div class="scaffold-starters">
+              <div>我的結論是……</div>
+              <div><span class="must-gray">因為…所以…</span></div>
+            </div>
+            <div class="scaffold-tip editable" data-edit-id="s15-d4">
+              收束自己的整體立場與建議行動，前後呼應並加上「<strong>因為…所以…</strong>」。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 16: 學長姐優秀範本互動賞析 -->
+      <section class="slide" data-lesson="2" data-title="節2 · 學長姐範本賞析">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 範本拆解</span>
+            <h2 class="slide-title editable" data-edit-id="s16-title">學長姐優秀範本賞析（去識別化數位版）</h2>
+            <p class="slide-subtitle editable" data-edit-id="s16-sub">點選下方開關，看清楚高分作品怎麼用「開頭詞」與「因為／所以」</p>
+          </div>
+          <div class="tabs" id="s16Tabs">
+            <button type="button" class="tab-btn active" data-sample="tobacco">打造零菸世代</button>
+            <button type="button" class="tab-btn" data-sample="euthanasia">動物安樂死</button>
+            <button type="button" class="tab-btn" data-sample="iran">伊朗頭巾事件</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-sm btn-blue" id="s16ToggleStance">🖍 亮出立場開頭詞</button>
+            <button type="button" class="btn btn-sm btn-amber" id="s16ToggleLogic">🖍 亮出因為／所以</button>
+          </div>
+          <div id="s16Content" style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;"></div>
+        </div>
+      </section>
+
+      <!-- Slide 17: 學生掃 QR《摘要與觀點急診室》 -->
+      <section class="slide" data-lesson="2" data-title="節2 · QR 摘要與觀點急診室">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l2">第 2 節 · 小試身手</span>
+            <h2 class="slide-title editable" data-edit-id="s17-title">排雷闖關：《摘要與觀點急診室》</h2>
+            <p class="slide-subtitle editable" data-edit-id="s17-sub">動筆寫記錄單前，先用平板幫 6 段「生病的新聞摘要與觀點」掛急診！</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;align-items:center;">
+          <div class="qr-panel" style="width:100%;max-width:940px;">
+            <div class="qr-box">
+              <div id="slide17QrMount"></div>
+              <div class="qr-url-text" id="slide17QrUrl"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <span class="lesson-badge l2" style="font-size:0.95rem;">第 2 節學生 QR 闖關</span>
+              <h3 style="margin:0;font-family:var(--font-serif);font-size:2rem;font-weight:900;">摘要與觀點急診室（6 關）</h3>
+              <ul style="margin:0;padding-left:20px;font-size:1.08rem;line-height:1.7;color:var(--ink-muted);">
+                <li>診斷 ① 主詞抓漏　｜　診斷 ② 5W1H 檢驗</li>
+                <li>診斷 ③ 頭尾段尋寶｜　診斷 ④ 內容理解補邏輯</li>
+                <li>診斷 ⑤ 批判不瞎罵｜　診斷 ⑥ 四層觀點分類</li>
+              </ul>
+              <div class="toolbar-inline" style="margin-top:6px;">
+                <button type="button" class="btn btn-amber" data-timer-start="600">⏱ 闖關 10 分鐘</button>
+                <a id="slide17QrLink" href="?mode=clinic" target="_blank" rel="noopener" class="btn btn-blue">↗ 直接開啟試玩</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 第 3 節：小試身手寫作工坊（Slide 18–20） ================= -->
+
+      <!-- Slide 18: 寫作工坊常駐鷹架看板 -->
+      <section class="slide" data-lesson="3" data-title="節3 · 寫作工坊鷹架看板">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l3">第 3 節 · 寫作工坊</span>
+            <h2 class="slide-title editable" data-edit-id="s18-title">寫作參考看板：讀報「觀點」大不同</h2>
+            <p class="slide-subtitle editable" data-edit-id="s18-sub">挑好一篇實體報紙新聞，看著這面看板專心完成你的記錄單！</p>
+          </div>
+          <div class="toolbar-inline">
+            <button type="button" class="word-goal-badge" data-toggle-wordgoal>
+              📏 <span class="word-goal-num">60</span> 字以上
+            </button>
+            <button type="button" class="btn btn-amber btn-sm" data-timer-start="1200">⏱ 寫作 20 分鐘</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide-right flex-1">
+            <div class="paper-card accent-blue" style="display:flex;flex-direction:column;gap:12px;">
+              <h3 style="margin:0;font-family:var(--font-serif);font-size:1.45rem;color:var(--blue);">📝 左半部：新聞摘要 4 點公式</h3>
+              <ul class="summary-list">
+                <li><strong class="idx">1</strong><strong>第一段主旨＋5W1H</strong><br><span style="font-size:0.96rem;color:var(--ink-muted);">人、時、地、事情、原因、經過</span></li>
+                <li><strong class="idx">2</strong><strong>中間重點句 A</strong></li>
+                <li><strong class="idx">3</strong><strong>中間重點句 B</strong></li>
+                <li><strong class="idx">4</strong><strong>最後一段：影響、結果或呼籲</strong></li>
+              </ul>
+              <div style="background:var(--red-soft);border:2px solid var(--red);border-radius:8px;padding:12px;font-weight:900;text-align:center;color:var(--red);font-size:1.08rem;">
+                ⚠️ 檢查每一點：有「主詞」嗎？是完整句子嗎？
+              </div>
+            </div>
+
+            <div class="paper-card accent-green" style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+              <h3 style="margin:0;font-family:var(--font-serif);font-size:1.45rem;color:var(--green);">💬 右半部：觀點四層句型卡（每格 <span class="word-goal-num">60</span> 字以上）</h3>
+              <div style="padding:12px 14px;border-left:6px solid #1d4ed8;background:var(--blue-soft);border-radius:6px;font-size:1.1rem;">
+                <strong>① 內容理解：</strong>我相信／我同意／我喜歡……<span class="must-gray">因為……</span>
+              </div>
+              <div style="padding:12px 14px;border-left:6px solid #b42318;background:var(--red-soft);border-radius:6px;font-size:1.1rem;">
+                <strong>② 批判思考：</strong>我不同意／我反對／我質疑……<span class="must-gray">因為……</span>
+              </div>
+              <div style="padding:12px 14px;border-left:6px solid #b45309;background:var(--amber-soft);border-radius:6px;font-size:1.1rem;">
+                <strong>③ 預測推論：</strong>我預測／我覺得／我認為……<span class="must-gray">因為……所以……</span>
+              </div>
+              <div style="padding:12px 14px;border-left:6px solid #15803d;background:var(--green-soft);border-radius:6px;font-size:1.1rem;">
+                <strong>④ 結論：</strong>我的結論是……<span class="must-gray">因為……所以……</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 19: 交卷前總編自檢清單 -->
+      <section class="slide" data-lesson="3" data-title="節3 · 讀報總編自檢清單">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l3">第 3 節 · 交卷前檢查</span>
+            <h2 class="slide-title editable" data-edit-id="s19-title">交卷前：讀報總編 6 項自檢清單</h2>
+            <p class="slide-subtitle editable" data-edit-id="s19-sub">帶全班逐條檢查並點擊打勾，確認每一項都過關再交件！</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="resetChecklistBtn">↺ 全部重勾</button>
+        </div>
+        <div class="slide-body" style="justify-content:center;gap:18px;">
+          <div class="checklist-grid" id="checklistGrid">
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck1">① 已填寫報紙標題、日期、期數與版名（報眉）</span></button>
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck2">② 摘要第 1 點已涵蓋 5W1H 重點</span></button>
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck3">③ 摘要 4 句都有明確「主詞」，且為完整句子</span></button>
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck4">④ 四格觀點都寫出「因為……（所以……）」</span></button>
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck5">⑤ 每格觀點已達字數門檻（<span class="word-goal-num">60</span> 字以上）</span></button>
+            <button type="button" class="check-item"><span class="box"></span><span class="editable" data-edit-id="ck6">⑥ 批判思考有理有據，不是純情緒謾罵</span></button>
+          </div>
+          <div id="checklistScore" style="text-align:center;font-family:var(--font-serif);font-size:1.45rem;font-weight:900;color:var(--green);">
+            已確認：0 / 6 項
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 20: 觀點發表擂台＆三節課結語 -->
+      <section class="slide" data-lesson="3" data-title="節3 · 發表擂台與結語">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="lesson-badge l3">第 3 節 · 發表與總結</span>
+            <h2 class="slide-title editable" data-edit-id="s20-title">觀點發表擂台 ＆ 三節課結語</h2>
+            <p class="slide-subtitle editable" data-edit-id="s20-sub">用隨機抽號邀請同學分享 30 秒，聽聽同一件事可以有哪些不同觀點！</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide-right flex-1" style="align-items:center;">
+            <div class="picker-box">
+              <div style="font-weight:800;font-size:1.05rem;color:var(--ink-muted);">教室幸運抽號器</div>
+              <div class="picker-display" id="pickerDisplay">?</div>
+              <div class="toolbar-inline" style="justify-content:center;">
+                <label style="font-weight:700;font-size:0.95rem;">
+                  人數 1～
+                  <input type="number" id="pickerMax" value="30" min="2" max="60" style="width:60px;padding:4px 6px;border:1.5px solid var(--border-strong);border-radius:6px;font-weight:800;">
+                </label>
+              </div>
+              <div class="toolbar-inline" style="justify-content:center;">
+                <button type="button" class="btn btn-red" id="pickBtn">🎲 抽出下一位</button>
+                <button type="button" class="btn btn-sm" id="pickResetBtn">重設名單</button>
+              </div>
+              <div class="picked-chips" id="pickedChips"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="paper-card accent-amber">
+                <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:1.45rem;color:var(--amber);">🎤 30 秒口頭發表小鷹架</h3>
+                <p class="editable" data-edit-id="s20-speech" style="margin:0;font-size:1.15rem;line-height:1.85;">
+                  「大家好，我要分享的是<strong>【報紙名稱／日期】</strong>的<strong>〈新聞標題〉</strong>。<br>
+                  這則新聞主要是在說<strong>【一句摘要】</strong>。<br>
+                  我最想分享的觀點是<strong>【同意／質疑／預測】</strong>，因為……所以……。」
+                </p>
+              </div>
+              <div class="paper-card accent-green">
+                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.4rem;color:var(--green);">🌟 三節課讀報素養總結</h3>
+                <div class="editable" data-edit-id="s20-closing" style="font-size:1.12rem;line-height:1.7;">
+                  <strong>看得懂版面</strong> → <strong>抓得出重點（5W1H＋主詞）</strong> → <strong>說得出理由（因為…所以…）</strong>。<br>
+                  閱讀新聞不只是接收資訊，更是培養思考與表達的開始！
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部整合控制列（.hud-bottom）— 嚴格清空頂部空間 -->
+    <footer class="hud-bottom">
+      <div class="progress-segments" id="progressSegments" aria-label="簡報進度條"></div>
+
+      <!-- 左下工具區 -->
+      <div class="hud-group">
+        <button type="button" class="hud-btn" id="btnMap" title="目錄導覽 (M)">📑 <span class="lbl">目錄</span> <span class="kbd">M</span></button>
+        <button type="button" class="hud-btn" id="btnQr" title="學生 QR Code (Q)">📱 <span class="lbl">QR碼</span> <span class="kbd">Q</span></button>
+        <button type="button" class="hud-btn" id="btnTimer" title="課堂計時器 (C)">⏱ <span class="lbl">計時</span> <span class="kbd">C</span></button>
+        <button type="button" class="hud-btn" id="btnNotes" title="老師小抄 (T)">📝 <span class="lbl">小抄</span> <span class="kbd">T</span></button>
+        <button type="button" class="hud-btn" id="btnEdit" title="即時編輯文字 (E)">✏️ <span class="lbl">編輯</span> <span class="kbd">E</span></button>
+        <button type="button" class="hud-btn" id="btnFullscreen" title="全螢幕切換 (F)">⛶ <span class="lbl">全螢幕</span> <span class="kbd">F</span></button>
+      </div>
+
+      <!-- 右下翻頁區 -->
+      <div class="hud-group">
+        <button type="button" class="hud-btn" id="btnPrev" title="上一頁 (←)">← <span class="lbl">上一頁</span></button>
+        <span class="page-indicator" id="pageIndicator">總覽 · 01 / 20</span>
+        <button type="button" class="hud-btn nav-primary" id="btnNext" title="下一頁 (→ / Space)"><span class="lbl">下一頁</span> →</button>
+      </div>
+    </footer>
+
+    <!-- 由下往上展開：目錄抽屜（左下） -->
+    <aside class="drawer-map hidden" id="drawerMap" aria-label="簡報目錄">
+      <div class="panel-head">
+        <h3>📑 課程目錄跳頁</h3>
+        <button type="button" class="close-x" data-close="drawerMap">×</button>
+      </div>
+      <div id="mapList"></div>
+    </aside>
+
+    <!-- 由下往上展開：老師小抄抽屜（左下） -->
+    <aside class="drawer-notes hidden" id="drawerNotes" aria-label="老師小抄">
+      <div class="panel-head">
+        <h3>📝 老師小抄／教學備忘</h3>
+        <button type="button" class="close-x" data-close="drawerNotes">×</button>
+      </div>
+      <div id="notesBody" style="font-size:1.02rem;line-height:1.65;"></div>
+    </aside>
+
+    <!-- 由下往上展開：浮動計時器（右下，與左側抽屜互不重疊） -->
+    <aside class="panel-timer hidden" id="panelTimer" aria-label="課堂計時器">
+      <div class="panel-head">
+        <h3>⏱ 課堂倒數計時</h3>
+        <button type="button" class="close-x" data-close="panelTimer">×</button>
+      </div>
+      <div class="timer-digits" id="timerDigits">05:00</div>
+      <div class="timer-presets">
+        <button type="button" class="btn btn-sm" data-preset="180">3 分</button>
+        <button type="button" class="btn btn-sm" data-preset="300">5 分</button>
+        <button type="button" class="btn btn-sm" data-preset="600">10 分</button>
+        <button type="button" class="btn btn-sm" data-preset="1200">20 分</button>
+      </div>
+      <div class="toolbar-inline" style="justify-content:center;">
+        <button type="button" class="btn btn-green btn-sm" id="timerStartPause">▶ 開始</button>
+        <button type="button" class="btn btn-sm" id="timerReset">↺ 重設</button>
+      </div>
+    </aside>
+
+    <!-- 即時編輯工具條 -->
+    <div class="edit-bar hidden" id="editBar">
+      <strong>✏️ 編輯模式：直接點字修改</strong>
+      <button type="button" class="btn btn-sm btn-green" id="editSaveBtn">💾 儲存本機</button>
+      <button type="button" class="btn btn-sm btn-amber" id="editExportBtn">⬇ 下載已編輯 HTML</button>
+      <button type="button" class="btn btn-sm" id="editResetBtn">↺ 還原預設</button>
+      <button type="button" class="btn btn-sm" id="editExitBtn">完成</button>
+    </div>
+
+    <!-- QR 碼彈窗 -->
+    <div class="modal-backdrop hidden" id="modalQr">
+      <div class="modal-card" style="max-width:600px;">
+        <div class="panel-head">
+          <h3>📱 學生掃碼闖關 QR Code</h3>
+          <button type="button" class="close-x" data-close="modalQr">×</button>
+        </div>
+        <div class="tabs" style="margin-bottom:14px;width:100%;justify-content:center;" id="modalQrTabs">
+          <button type="button" class="tab-btn active" data-qr="detective">節 1《版面偵探》</button>
+          <button type="button" class="tab-btn" data-qr="clinic">節 2《摘要與觀點急診室》</button>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div class="qr-box">
+            <div id="modalQrSvg"></div>
+          </div>
+          <div class="qr-url-text" id="modalQrUrl" style="max-width:480px;"></div>
+          <div class="toolbar-inline">
+            <button type="button" class="btn btn-sm" id="copyQrUrlBtn">📋 複製網址</button>
+            <a id="openQrUrlBtn" href="?mode=detective" target="_blank" rel="noopener" class="btn btn-sm btn-blue">↗ 開啟學生頁面</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 圖片放大 Lightbox -->
+    <div class="modal-backdrop hidden" id="modalLightbox">
+      <div class="modal-card modal-lightbox">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <strong id="lightboxCaption" style="font-size:1.05rem;"></strong>
+          <button type="button" class="close-x" data-close="modalLightbox">×</button>
+        </div>
+        <img id="lightboxImg" src="" alt="放大檢視">
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       模式 B：學生端 QR 闖關模式一（?mode=detective — 升級版《版面偵探》）
+       模式 C：學生端 QR 闖關模式二（?mode=clinic — 《摘要與觀點急診室》）
+       由 app.js 動態渲染
+       ====================================================================== -->
+  <div id="studentApp" class="student-shell hidden"></div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
