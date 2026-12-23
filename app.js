@@ -35,36 +35,38 @@ const COURSE_DATA = {
 
   // ---------- 實拍報紙互動框座標 (%) ----------
   mdnElements: [
-    { id: 'masthead', label: '報頭', color: '#15803d', top: 0.4, left: 0.6, width: 42.5, height: 11.4, desc: '報紙的<strong>「臉」</strong>，通常有固定的標準字與顏色（如國語日報的紅色），代表媒體品牌與公信力。' },
-    { id: 'folio', label: '報眉', color: '#1d4ed8', top: 0.4, left: 43.2, width: 22.8, height: 4.1, desc: '報紙的<strong>「手錶與門牌」</strong>。告訴你出版日期、版次（第幾版）和版名（如：生活版、國際版）。' },
-    { id: 'picks', label: '每日精選', color: '#c2410c', top: 4.8, left: 43.2, width: 22.8, height: 12.6, desc: '就像報紙的<strong>節目預告／導覽</strong>，幫你快速看到今天其他版面有哪些精彩內容值得翻閱。' },
-    { id: 'headline', label: '新聞標題', color: '#db2777', top: 17.8, left: 0.6, width: 98.8, height: 10.6, desc: '一則新聞的<strong>門面與重點濃縮</strong>。字體越大通常代表這則新聞越重要。' },
-    { id: 'lead', label: '頭條新聞', color: '#7e22ce', top: 27.8, left: 48.8, width: 50.6, height: 46.4, desc: '版面上<strong>「字體最大、位置最顯眼」</strong>的新聞，代表當天編輯認為對大眾最重要的事！' },
-    { id: 'column', label: '欄', color: '#374151', top: 28.0, left: 72.8, width: 2.2, height: 46.0, desc: '<strong>區隔文章的直線</strong>（直排由上到下、右到左），讓閱讀不會迷路、不會串行！' },
-    { id: 'caption', label: '圖說', color: '#2563eb', top: 52.8, left: 0.8, width: 47.0, height: 19.6, desc: '<strong>這是閱讀的陷阱！</strong>很多學生只看圖不看字，要強調圖說才能解釋照片背後的故事與脈絡。' },
-    { id: 'ad', label: '廣告', color: '#0284c7', top: 75.8, left: 0.6, width: 98.8, height: 21.8, desc: '<strong>付費刊登的商業或活動宣傳</strong>。閱讀時記得區分「新聞資訊」和「廣告內容」。' }
+    { id: 'masthead', label: '報頭', color: '#15803d', top: 0.4, left: 0.4, width: 45.8, height: 11.2, desc: '報紙的<strong>「臉」</strong>，通常有固定的標準字與顏色（如國語日報的紅色），代表媒體品牌與公信力。' },
+    { id: 'folio', label: '報眉', color: '#1d4ed8', top: 0.4, left: 46.4, width: 24.0, height: 3.8, tagPos: 'right', desc: '報紙的<strong>「手錶與門牌」</strong>。告訴你出版日期、版次（第幾版）和版名（如：生活版、國際版）。' },
+    { id: 'picks', label: '每日精選', color: '#c2410c', top: 4.3, left: 46.4, width: 24.0, height: 10.9, desc: '就像報紙的<strong>節目預告／導覽</strong>，幫你快速看到今天其他版面有哪些精彩內容值得翻閱。' },
+    { id: 'headline', label: '新聞標題', color: '#db2777', top: 15.6, left: 0.8, width: 98.4, height: 8.8, desc: '一則新聞的<strong>門面與重點濃縮</strong>。字體越大通常代表這則新聞越重要。' },
+    { id: 'lead', label: '頭條新聞', color: '#7e22ce', top: 24.8, left: 45.8, width: 53.6, height: 49.0, desc: '版面上<strong>「字體最大、位置最顯眼」</strong>的新聞，代表當天編輯認為對大眾最重要的事！' },
+    { id: 'column', label: '欄', color: '#374151', top: 40.0, left: 46.2, width: 53.0, height: 16.2, tagPos: 'right', desc: '<strong>區隔文章的欄位線條</strong>（上、中、下分欄），讓直排閱讀分層清楚不會迷路！' },
+    { id: 'caption', label: '圖說', color: '#2563eb', top: 50.5, left: 0.8, width: 43.8, height: 22.8, desc: '<strong>這是閱讀的陷阱！</strong>很多學生只看圖不看字，要強調圖說才能解釋照片背後的故事與脈絡。' },
+    { id: 'ad', label: '廣告', color: '#0284c7', top: 74.8, left: 0.6, width: 98.8, height: 22.5, desc: '<strong>付費刊登的商業或活動宣傳</strong>。閱讀時記得區分「新聞資訊」和「廣告內容」。' }
   ],
 
   otherPapers: {
     youth: {
       img: 'assets/youth-full.jpg',
       alt: '中學生報頭版',
+      ratio: 0.80057,
       items: [
-        { id: 'folio', label: '報眉', color: '#78350f', top: 1.2, left: 1.5, width: 10.0, height: 9.2, desc: '《中學生報》的報眉在<strong>最左上角</strong>，寫著日期「108 年 10 月 31 日」與期數「No.360」。' },
-        { id: 'masthead', label: '報頭', color: '#15803d', top: 1.2, left: 11.8, width: 27.6, height: 8.6, desc: '紅色大字「中學生報」就是這份報紙的報頭！' },
-        { id: 'headline', label: '新聞標題', color: '#db2777', top: 41.2, left: 15.0, width: 70.0, height: 8.0, desc: '這期的最大標題：「日皇德仁即位 恩赦 55 萬人」。' },
-        { id: 'lead', label: '頭條新聞', color: '#7e22ce', top: 49.6, left: 25.0, width: 73.8, height: 30.8, desc: '結合英文與中文的雙語報導，方便中學生同時閱讀。' },
-        { id: 'caption', label: '圖說', color: '#2563eb', top: 70.0, left: 1.2, width: 22.6, height: 8.2, desc: '照片下方的小字說明皇后雅子的傳統服飾「十二單」，少了圖說就不知道細節！' }
+        { id: 'folio', label: '報眉', color: '#78350f', top: 1.8, left: 0.6, width: 9.8, height: 7.4, desc: '《中學生報》的報眉在<strong>最左上角</strong>，寫著日期「108 年 10 月 31 日」與期數「No.360」。' },
+        { id: 'masthead', label: '報頭', color: '#15803d', top: 1.8, left: 10.8, width: 74.0, height: 7.4, desc: '紅色大字「中學生報」與刊頭資訊就是這份報紙的報頭！' },
+        { id: 'headline', label: '新聞標題', color: '#db2777', top: 42.8, left: 9.0, width: 81.2, height: 6.0, desc: '這期的最大標題：「日皇德仁即位 恩赦 55 萬人」。' },
+        { id: 'lead', label: '頭條新聞', color: '#7e22ce', top: 51.4, left: 25.6, width: 73.4, height: 28.2, desc: '結合英文與中文的雙語報導，方便中學生同時閱讀。' },
+        { id: 'caption', label: '圖說', color: '#2563eb', top: 74.6, left: 0.6, width: 24.0, height: 5.2, tagPos: 'above', desc: '照片下方的小字說明皇后雅子的傳統服飾「十二單」，少了圖說就不知道細節！' }
       ]
     },
     haodu: {
       img: 'assets/haodu-full.jpg',
       alt: '好讀週報頭版',
+      ratio: 1.190713,
       items: [
-        { id: 'masthead', label: '報頭', color: '#b42318', top: 1.2, left: 1.8, width: 24.5, height: 17.8, desc: '《好讀》的報頭很有設計感，字體與顏色一眼就能認出。' },
-        { id: 'folio', label: '報眉', color: '#4d7c0f', top: 2.0, left: 26.8, width: 11.0, height: 16.5, desc: '標示出刊日、期數 No.542、每週一出刊與定價資訊。' },
-        { id: 'picks', label: '每周精選', color: '#b45309', top: 1.5, left: 39.2, width: 58.6, height: 16.5, desc: '預告本週其他頁碼的精彩專題（P03、P07、P08、P09），方便快速翻找。' },
-        { id: 'caption', label: '圖說', color: '#db2777', top: 90.8, left: 17.0, width: 81.2, height: 4.5, desc: '別只看威尼斯大教堂的壯觀淹水照！最底下那行圖說告訴你：積水高達 187 公分、詳見 P10。' }
+        { id: 'masthead', label: '報頭', color: '#b42318', top: 1.5, left: 1.4, width: 25.0, height: 17.5, desc: '《好讀》的報頭很有設計感，字體與顏色一眼就能認出。' },
+        { id: 'folio', label: '報眉', color: '#4d7c0f', top: 2.0, left: 26.8, width: 13.4, height: 15.5, desc: '標示出刊日、期數 No.542、每週一出刊與定價資訊。' },
+        { id: 'picks', label: '每周精選', color: '#b45309', top: 1.8, left: 41.2, width: 56.8, height: 15.8, desc: '預告本週其他頁碼的精彩專題（P03、P07、P08、P09），方便快速翻找。' },
+        { id: 'caption', label: '圖說', color: '#db2777', top: 96.0, left: 20.5, width: 77.5, height: 3.6, tagPos: 'above', desc: '別只看威尼斯大教堂的壯觀淹水照！最底下那行圖說告訴你：積水高達 187 公分、詳見 P10。' }
       ]
     }
   },
@@ -103,7 +105,7 @@ const COURSE_DATA = {
     }
   },
 
-  // ---------- 學生模式一：《版面偵探》6 關題庫 ----------
+  // ---------- 學生模式一：《版面偵探》6 關題庫（正答／誘答／錯答，字數均衡） ----------
   detectiveLevels: [
     {
       title: '第 1 關｜報頭 (Masthead)',
@@ -113,9 +115,9 @@ const COURSE_DATA = {
       quiz: {
         q: '為什麼報社通常數十年都不輕易更換「報頭」的字體與顏色？',
         options: [
-          { text: '因為受到印刷機器限制，換顏色一定會模糊', ok: false },
-          { text: '為了建立穩定的品牌信賴感，讓讀者一眼確認是哪家媒體', ok: true },
-          { text: '因為報社完全沒有經費請設計師', ok: false }
+          { text: '為了避免重新申請報社商標與印刷版權，減少繁瑣手續', ok: false },
+          { text: '為了建立穩定的品牌公信力，讓讀者一眼辨識新聞來源', ok: true },
+          { text: '因為受到傳統印刷機器限制，更換顏色會導致字跡模糊', ok: false }
         ]
       }
     },
@@ -125,11 +127,11 @@ const COURSE_DATA = {
       targetId: 'zone-folio',
       desc: '報眉提供檢索與導航功能，幫讀者在厚厚一疊報紙中快速鎖定今天日期與感興趣的版面（如要聞、國際、體育）。',
       quiz: {
-        q: '報眉上標示「第 1 版／頭版焦點」的主要功能是什麼？',
+        q: '報眉上標示「日期、第幾版與版名」最主要的功能是什麼？',
         options: [
-          { text: '純粹為了視覺平衡，避免上面留白太多', ok: false },
-          { text: '方便編輯計算稿費，和讀者無關', ok: false },
-          { text: '發揮導航功能，幫讀者快速分辨日期與內容類別', ok: true }
+          { text: '為了讓報社人員方便計算記者稿費，與讀者閱讀較無關', ok: false },
+          { text: '為了固定版面最上方的標題留白，讓整張報紙更加美觀', ok: false },
+          { text: '為了發揮導航與檢索功能，讓讀者快速鎖定需要的資訊', ok: true }
         ]
       }
     },
@@ -139,11 +141,11 @@ const COURSE_DATA = {
       targetId: 'zone-headline',
       desc: '頭條的選擇反映了編輯的價值判斷：對大眾影響最大、最具意義的事件，才會獲得最大版面。',
       quiz: {
-        q: '編輯通常依據什麼標準決定哪則新聞放上「頭條」？',
+        q: '編輯通常依據什麼核心標準，決定哪則新聞放上當日「頭條」？',
         options: [
-          { text: '依據「新聞價值」，選擇對大眾影響最大或最具意義的事件', ok: true },
-          { text: '只要照片夠誇張、標題夠聳動就一定要放頭條', ok: false },
-          { text: '哪則新聞發生在最後一秒就放哪則', ok: false }
+          { text: '依據新聞影響力與重要性，挑選最關乎公眾權益的事件', ok: true },
+          { text: '依據照片精彩度與話題性，優先挑選最吸睛的熱門消息', ok: false },
+          { text: '依據記者交稿的先後順序，最早完成採訪的就排上頭條', ok: false }
         ]
       }
     },
@@ -155,9 +157,9 @@ const COURSE_DATA = {
       quiz: {
         q: '新聞寫作採用「倒金字塔結構」（結論放第一段），主要考量是什麼？',
         options: [
-          { text: '製造懸疑感，讓讀者猜不到結局', ok: false },
-          { text: '記者偷懶，先寫結論後面比較好湊字數', ok: false },
-          { text: '降低閱讀門檻，讓忙碌讀者只看第一段也能掌握核心事實', ok: true }
+          { text: '為了配合印刷機的排版順序，必須先印出最重要的段落', ok: false },
+          { text: '為了在開頭製造懸疑氣氛，吸引讀者一口氣把全文看完', ok: false },
+          { text: '為了降低讀者的閱讀門檻，只看第一段也能掌握核心事實', ok: true }
         ]
       }
     },
@@ -167,11 +169,11 @@ const COURSE_DATA = {
       targetId: 'zone-caption',
       desc: '圖說是「閱讀的陷阱」，也是影像的「定錨」：告訴你這張照片拍的是誰、在哪裡、做什麼，避免斷章取義。',
       quiz: {
-        q: '為什麼一張很清楚的新聞照片，仍然必須搭配「圖說」？',
+        q: '為什麼一張已經很清楚的新聞照片，仍然必須搭配「圖說」？',
         options: [
-          { text: '如果照片下沒字，版面會頭重腳輕不好看', ok: false },
-          { text: '為了「定錨」事實脈絡，避免讀者看圖說故事而誤解', ok: true },
-          { text: '只是為了湊版面字數，看不看都沒關係', ok: false }
+          { text: '為了標註攝影記者與拍攝地點，讓讀者認識拍照的作者', ok: false },
+          { text: '為了定錨照片的事實脈絡，避免讀者看圖說故事而誤解', ok: true },
+          { text: '為了填滿照片下方的空白版面，讓整頁文字量顯得充實', ok: false }
         ]
       }
     },
@@ -181,11 +183,11 @@ const COURSE_DATA = {
       targetId: 'zone-ad',
       desc: '媒體素養的關鍵之一，就是能區分「公共新聞資訊」與「付費商業宣傳（含廣編特輯）」。',
       quiz: {
-        q: '看到報紙上很像新聞、但其實是付費推廣商品的文章，應該抱持什麼態度？',
+        q: '看到報紙上版面很像新聞、實際卻是廠商付費推廣的文章，該怎麼看？',
         options: [
-          { text: '意識到這是付費宣傳，立場可能偏重優點，需要謹慎查證', ok: true },
-          { text: '只要印在報紙上就代表絕對客觀中立，不用查證', ok: false },
-          { text: '廣告一定是詐騙，看都不看直接撕掉', ok: false }
+          { text: '知道這是商業宣傳內容，立場可能偏重優點需謹慎查證', ok: true },
+          { text: '既然能刊登在正式報紙上，代表內容已通過媒體客觀認證', ok: false },
+          { text: '只要是廠商付費刊登的內容，就全都是不實詐騙資訊', ok: false }
         ]
       }
     }
@@ -1027,7 +1029,8 @@ function initDeckMode() {
 
   COURSE_DATA.mdnElements.forEach((item) => {
     const box = document.createElement('div');
-    box.className = 'annot-box';
+    const posCls = item.tagPos === 'above' ? ' tag-above' : (item.tagPos === 'right' ? ' tag-right' : '');
+    box.className = 'annot-box' + posCls;
     box.dataset.id = item.id;
     box.style.cssText = `top:${item.top}%;left:${item.left}%;width:${item.width}%;height:${item.height}%;--box-color:${item.color};`;
     box.innerHTML = `<span class="annot-label-tag">${escHtml(item.label)}</span>`;
@@ -1062,6 +1065,7 @@ function initDeckMode() {
 
   function renderS8Paper(key) {
     const paper = COURSE_DATA.otherPapers[key];
+    s8Frame.style.setProperty('--img-ratio', paper.ratio);
     s8Img.src = paper.img;
     s8Img.alt = paper.alt;
     $$('.annot-box', s8Frame).forEach((b) => b.remove());
@@ -1069,7 +1073,8 @@ function initDeckMode() {
     s8Desc.innerHTML = `<h4>觀察任務｜${escHtml(paper.alt)}</h4><div>先請同學用手指找出「報頭、報眉、圖說」，再點擊按鈕揭曉！</div>`;
     paper.items.forEach((item) => {
       const box = document.createElement('div');
-      box.className = 'annot-box';
+      const posCls = item.tagPos === 'above' ? ' tag-above' : (item.tagPos === 'right' ? ' tag-right' : '');
+      box.className = 'annot-box' + posCls;
       box.dataset.id = item.id;
       box.style.cssText = `top:${item.top}%;left:${item.left}%;width:${item.width}%;height:${item.height}%;--box-color:${item.color};`;
       box.innerHTML = `<span class="annot-label-tag">${escHtml(item.label)}</span>`;
