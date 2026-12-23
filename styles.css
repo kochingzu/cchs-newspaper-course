@@ -114,7 +114,12 @@ body.edit-mode .editable {
 body.edit-mode .editable:hover,
 body.edit-mode .editable:focus {
   outline-color: var(--blue);
-  background: rgba(254, 240, 138, 0.4);
+  background: rgba(254, 240, 138, 0.35);
+}
+body.edit-mode .editable.editing-target {
+  outline: 2.5px solid #2563eb;
+  outline-offset: 3px;
+  background: rgba(254, 240, 138, 0.25);
 }
 
 /* ==========================================================================
@@ -1105,19 +1110,108 @@ body.edit-mode .editable:focus {
 }
 .edit-bar {
   position: fixed;
-  bottom: 88px;
+  bottom: 84px;
   left: 50%;
   transform: translateX(-50%);
   background: #1e3a8a;
   color: #fff;
-  padding: 10px 18px;
-  border-radius: 999px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--shadow-lg);
+  z-index: 960;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+.edit-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: var(--shadow-lg);
-  z-index: 960;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.edit-action-row {
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.9rem;
+}
+.edit-action-row strong { white-space: nowrap; }
+.edit-target-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fef3c7;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
   white-space: nowrap;
+}
+.fmt-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.35);
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.fmt-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #dbeafe;
+  margin-right: 2px;
+}
+.fmt-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s;
+}
+.fmt-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.fmt-clear {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(252, 165, 165, 0.65);
+}
+.fmt-select {
+  background: #fff;
+  color: #1f1b16;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s;
+}
+.color-dot:hover { transform: scale(1.18); }
+.fmt-color-picker {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 1.5px solid #fff;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 @keyframes riseUp {
@@ -1436,7 +1530,7 @@ body.edit-mode .editable:focus {
 
 .toast {
   position: fixed;
-  bottom: 152px;
+  bottom: 206px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
@@ -1471,5 +1565,5 @@ body.edit-mode .editable:focus {
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
   .slide { padding: 14px 16px; }
   .slide-title { font-size: 1.5rem; }
-  .edit-bar { width: calc(100vw - 24px); overflow-x: auto; justify-content: flex-start; border-radius: 14px; }
+  .edit-bar { width: calc(100vw - 20px); border-radius: 14px; padding: 8px 10px; }
 }

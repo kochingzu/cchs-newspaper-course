@@ -322,13 +322,19 @@ function initDeckMode() {
   const EDIT_STORAGE_KEY = 'cchs_newspaper_edits_v1';
   const STICKY_STORAGE_KEY = 'cchs_newspaper_stickies_v1';
 
-  // --- 恢復本機暫存的編輯文字 ---
+  // --- 恢復本機暫存的編輯文字與樣式（相容舊版字串與新版 { html, style }）---
   function loadEdits() {
     try {
       const saved = JSON.parse(localStorage.getItem(EDIT_STORAGE_KEY) || '{}');
-      Object.entries(saved).forEach(([id, html]) => {
+      Object.entries(saved).forEach(([id, val]) => {
         const el = document.querySelector(`[data-edit-id="${id}"]`);
-        if (el) el.innerHTML = html;
+        if (!el) return;
+        if (typeof val === 'string') {
+          el.innerHTML = val;
+        } else if (val && typeof val === 'object') {
+          if (typeof val.html === 'string') el.innerHTML = val.html;
+          if (typeof val.style === 'string') el.setAttribute('style', val.style);
+        }
       });
     } catch (_) {}
   }
@@ -571,7 +577,244 @@ function initDeckMode() {
     if (e.target.id === 'modalQr') $('#modalQr').classList.add('hidden');
   });
 
-  // --- 即時編輯模式（E 鍵）---
+  // --- 即時編輯模式（E 鍵：文字內容＋字體大小＋顏色＋行距）---
+  let activeEditable = null;
+  let savedRange = null;
+
+  function rgbToHex(rgb) {
+    const m = String(rgb || '').match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return '#1f1b16';
+    return '#' + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+  }
+
+  function hasNonCollapsedRangeIn(el) {
+    return !!(el && savedRange && !savedRange.collapsed && el.contains(savedRange.commonAncestorContainer));
+  }
+
+  function setSelectValueWithDynamicOption(sel, value, suffix) {
+    if (!sel) return;
+    Array.from(sel.options).forEach((o) => { if (o.dataset.dynamic === '1') o.remove(); });
+    if (!value) { sel.value = ''; return; }
+    const str = String(value);
+    const exists = Array.from(sel.options).some((o) => o.value === str);
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = str;
+      opt.textContent = suffix ? `${str}${suffix}` : str;
+      opt.dataset.dynamic = '1';
+      sel.appendChild(opt);
+    }
+    sel.value = str;
+  }
+
+  function syncFmtControls() {
+    const badge = $('#editTargetBadge');
+    if (!activeEditable) {
+      badge.textContent = '請點選文字區塊';
+      setSelectValueWithDynamicOption($('#fmtSizeSelect'), '', 'px');
+      setSelectValueWithDynamicOption($('#fmtLhSelect'), '', '');
+      return;
+    }
+    const isSel = hasNonCollapsedRangeIn(activeEditable);
+    badge.textContent = isSel ? '已反白局部文字' : '已選取整個區塊';
+
+    const refNode = isSel
+      ? (savedRange.commonAncestorContainer.nodeType === 1 ? savedRange.commonAncestorContainer : savedRange.commonAncestorContainer.parentElement)
+      : activeEditable;
+    const cs = getComputedStyle(refNode || activeEditable);
+    const px = Math.round(parseFloat(cs.fontSize) || 18);
+    setSelectValueWithDynamicOption($('#fmtSizeSelect'), px, 'px');
+
+    const blockCs = getComputedStyle(activeEditable);
+    const bPx = parseFloat(blockCs.fontSize) || 18;
+    const bLh = blockCs.lineHeight === 'normal' ? 1.5 : (parseFloat(blockCs.lineHeight) / bPx);
+    const lhRounded = Math.round(bLh * 100) / 100;
+    const lhLabel = [1.15, 1.3, 1.5, 1.7, 1.9, 2.1].includes(lhRounded) ? String(lhRounded) : String(Math.round(bLh * 10) / 10);
+    setSelectValueWithDynamicOption($('#fmtLhSelect'), lhLabel, '');
+
+    $('#fmtColorPicker').value = rgbToHex(cs.color);
+  }
+
+  function updateSelectionState() {
+    if (!editMode) return;
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const node = range.commonAncestorContainer.nodeType === 1
+      ? range.commonAncestorContainer
+      : range.commonAncestorContainer.parentElement;
+    const host = node?.closest?.('.editable');
+    if (host && slides[currentIdx]?.contains(host)) {
+      if (activeEditable && activeEditable !== host) activeEditable.classList.remove('editing-target');
+      activeEditable = host;
+      activeEditable.classList.add('editing-target');
+      savedRange = range.cloneRange();
+      syncFmtControls();
+    }
+  }
+
+  function restoreRange() {
+    if (!savedRange) return;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+  }
+
+  function wrapOrUpdateInlineStyle(styleProp, styleVal) {
+    if (!hasNonCollapsedRangeIn(activeEditable)) return false;
+    const containerEl = savedRange.commonAncestorContainer.nodeType === 1
+      ? savedRange.commonAncestorContainer
+      : savedRange.commonAncestorContainer.parentElement;
+    if (
+      containerEl &&
+      containerEl !== activeEditable &&
+      containerEl.tagName === 'SPAN' &&
+      containerEl.textContent === savedRange.toString() &&
+      activeEditable.contains(containerEl)
+    ) {
+      containerEl.style[styleProp] = styleVal;
+      const r = document.createRange();
+      r.selectNodeContents(containerEl);
+      savedRange = r;
+      restoreRange();
+      return true;
+    }
+    const span = document.createElement('span');
+    span.style[styleProp] = styleVal;
+    const frag = savedRange.extractContents();
+    span.appendChild(frag);
+    savedRange.insertNode(span);
+    const r = document.createRange();
+    r.selectNodeContents(span);
+    savedRange = r;
+    restoreRange();
+    return true;
+  }
+
+  function applyFontSize(px) {
+    if (!activeEditable) { showToast('請先點選要編輯的文字區塊', 'error'); return; }
+    const clamped = Math.max(12, Math.min(120, Math.round(px)));
+    if (!wrapOrUpdateInlineStyle('fontSize', `${clamped}px`)) {
+      activeEditable.style.fontSize = `${clamped}px`;
+    }
+    syncFmtControls();
+  }
+
+  function applyFontColor(hex) {
+    if (!activeEditable) { showToast('請先點選要編輯的文字區塊', 'error'); return; }
+    if (hasNonCollapsedRangeIn(activeEditable)) {
+      restoreRange();
+      let ok = false;
+      try {
+        document.execCommand('styleWithCSS', false, true);
+        ok = document.execCommand('foreColor', false, hex);
+      } catch (_) {}
+      if (!ok) wrapOrUpdateInlineStyle('color', hex);
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) savedRange = sel.getRangeAt(0).cloneRange();
+    } else {
+      activeEditable.style.color = hex;
+    }
+    $('#fmtColorPicker').value = hex;
+    syncFmtControls();
+  }
+
+  function applyLineHeight(val) {
+    if (!activeEditable) { showToast('請先點選要編輯的文字區塊', 'error'); return; }
+    const clamped = Math.max(1.0, Math.min(3.0, Math.round(val * 100) / 100));
+    activeEditable.style.lineHeight = String(clamped);
+    syncFmtControls();
+  }
+
+  function clearCurrentBlockStyle() {
+    if (!activeEditable) { showToast('請先點選要清除樣式的文字區塊', 'error'); return; }
+    activeEditable.style.fontSize = '';
+    activeEditable.style.color = '';
+    activeEditable.style.lineHeight = '';
+    // 僅解包純樣式 span（避免移除 .text-mark / .hl-* 教學標記）
+    const spans = Array.from(activeEditable.querySelectorAll('span[style]')).filter(
+      (sp) => !sp.className
+    );
+    spans.forEach((sp) => {
+      sp.style.fontSize = '';
+      sp.style.color = '';
+      sp.style.lineHeight = '';
+      if (!sp.getAttribute('style') || !sp.getAttribute('style').trim()) {
+        const parent = sp.parentNode;
+        while (sp.firstChild) parent.insertBefore(sp.firstChild, sp);
+        parent.removeChild(sp);
+      }
+    });
+    if (!activeEditable.getAttribute('style')?.trim()) activeEditable.removeAttribute('style');
+    savedRange = null;
+    syncFmtControls();
+    showToast('已清除此區塊的字體大小、顏色與行距', 'success');
+  }
+
+  document.addEventListener('selectionchange', updateSelectionState);
+  document.addEventListener('focusin', (e) => {
+    if (!editMode) return;
+    const host = e.target?.closest?.('.editable');
+    if (host) {
+      if (activeEditable && activeEditable !== host) activeEditable.classList.remove('editing-target');
+      activeEditable = host;
+      activeEditable.classList.add('editing-target');
+      syncFmtControls();
+    }
+  });
+
+  // 防止點擊編輯工具列按鈕時失去文字反白選區
+  $$('#editBar button, #editBar .color-dot').forEach((btn) => {
+    btn.addEventListener('mousedown', (e) => e.preventDefault());
+  });
+
+  $('#fmtSizeDec').addEventListener('click', () => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); return; }
+    const cur = parseFloat($('#fmtSizeSelect').value) || parseFloat(getComputedStyle(activeEditable).fontSize) || 18;
+    applyFontSize(cur - 2);
+  });
+  $('#fmtSizeInc').addEventListener('click', () => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); return; }
+    const cur = parseFloat($('#fmtSizeSelect').value) || parseFloat(getComputedStyle(activeEditable).fontSize) || 18;
+    applyFontSize(cur + 2);
+  });
+  $('#fmtSizeSelect').addEventListener('change', (e) => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); e.target.value = ''; return; }
+    if (!e.target.value) {
+      activeEditable.style.fontSize = '';
+      syncFmtControls();
+      return;
+    }
+    applyFontSize(Number(e.target.value));
+  });
+
+  $$('[data-fmt-color]').forEach((dot) => {
+    dot.addEventListener('click', () => applyFontColor(dot.dataset.fmtColor));
+  });
+  $('#fmtColorPicker').addEventListener('input', (e) => applyFontColor(e.target.value));
+
+  $('#fmtLhDec').addEventListener('click', () => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); return; }
+    const cur = parseFloat($('#fmtLhSelect').value) || 1.5;
+    applyLineHeight(cur - 0.1);
+  });
+  $('#fmtLhInc').addEventListener('click', () => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); return; }
+    const cur = parseFloat($('#fmtLhSelect').value) || 1.5;
+    applyLineHeight(cur + 0.1);
+  });
+  $('#fmtLhSelect').addEventListener('change', (e) => {
+    if (!activeEditable) { showToast('請先點選文字區塊', 'error'); e.target.value = ''; return; }
+    if (!e.target.value) {
+      activeEditable.style.lineHeight = '';
+      syncFmtControls();
+      return;
+    }
+    applyLineHeight(Number(e.target.value));
+  });
+
+  $('#fmtClearStyle').addEventListener('click', clearCurrentBlockStyle);
+
   function setEditMode(on) {
     editMode = on;
     document.body.classList.toggle('edit-mode', on);
@@ -582,32 +825,43 @@ function initDeckMode() {
         el.setAttribute('contenteditable', 'true');
       } else {
         el.removeAttribute('contenteditable');
+        el.classList.remove('editing-target');
       }
     });
-    if (on) showToast('已進入編輯模式：點字即可修改', 'success');
+    if (!on) {
+      activeEditable = null;
+      savedRange = null;
+    } else {
+      syncFmtControls();
+      showToast('已進入編輯模式：點字即可改內容、字級、顏色與行距', 'success');
+    }
   }
   function saveEditsToLocal() {
     const data = {};
     $$('[data-edit-id]').forEach((el) => {
-      data[el.dataset.editId] = el.innerHTML;
+      data[el.dataset.editId] = {
+        html: el.innerHTML,
+        style: el.getAttribute('style') || ''
+      };
     });
     try {
       localStorage.setItem(EDIT_STORAGE_KEY, JSON.stringify(data));
-      showToast('已儲存修改至這台電腦瀏覽器！', 'success');
+      showToast('已儲存文字與樣式至這台電腦瀏覽器！', 'success');
     } catch (_) {
       showToast('儲存失敗（可能是無痕視窗）', 'error');
     }
   }
   function exportEditedHtml() {
     saveEditsToLocal();
-    // 暫時清除編輯狀態以匯出乾淨 HTML
     const wasEditing = editMode;
     if (wasEditing) {
       document.body.classList.remove('edit-mode');
-      $$('.editable').forEach((el) => el.removeAttribute('contenteditable'));
+      $$('.editable').forEach((el) => {
+        el.removeAttribute('contenteditable');
+        el.classList.remove('editing-target');
+      });
     }
     const clone = document.documentElement.cloneNode(true);
-    // 重置動態 UI 為預設乾淨狀態
     clone.querySelector('#editBar')?.classList.add('hidden');
     clone.querySelector('#drawerMap')?.classList.add('hidden');
     clone.querySelector('#drawerNotes')?.classList.add('hidden');
@@ -622,6 +876,7 @@ function initDeckMode() {
     if (wasEditing) {
       document.body.classList.add('edit-mode');
       $$('.editable').forEach((el) => el.setAttribute('contenteditable', 'true'));
+      activeEditable?.classList.add('editing-target');
     }
     const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
@@ -629,7 +884,7 @@ function initDeckMode() {
     a.download = 'index.html';
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast('已下載更新後的 index.html！', 'success');
+    showToast('已下載包含樣式的 index.html！', 'success');
   }
 
   $('#btnEdit').addEventListener('click', () => setEditMode(!editMode));
